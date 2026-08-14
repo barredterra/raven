@@ -17,8 +17,11 @@ export default defineConfig(({ command, mode }) => {
 			outDir: "../raven/public/raven",
 			manifest: {
 				name: "Raven",
-				start_url: `/${env.VITE_BASE_NAME}`,
-				scope: `/${env.VITE_BASE_NAME}/`,
+				id: env.VITE_BASE_NAME ? `/${env.VITE_BASE_NAME}` : "/",
+				start_url: env.VITE_BASE_NAME ? `/${env.VITE_BASE_NAME}` : "/",
+				// No trailing slash: start_url `/raven` is not within `/raven/`,
+				// and Chrome would ignore scope and treat the whole origin as the app.
+				scope: env.VITE_BASE_NAME ? `/${env.VITE_BASE_NAME}` : "/",
 				short_name: "Raven",
 				description: "Simple, work messaging tool.",
 				display: "standalone",

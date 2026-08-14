@@ -130,7 +130,7 @@ const DoctypeCard = ({ data, doctype, route, docname, mutate }: {
                                 asChild
                                 variant='ghost'
                             >
-                                <a href={route} target="_blank">
+                                <a href={route} target="_blank" rel="noopener noreferrer">
                                     <BiLinkExternal size='18' />
                                 </a>
                             </IconButton>
